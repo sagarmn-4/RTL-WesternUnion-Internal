@@ -1,0 +1,287 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    :root {
+      color-scheme: dark;
+      --panel: #2c2c2c;
+      --control: #1e1e1e;
+      --border: #484848;
+      --text: #f5f5f5;
+      --secondary: #b8b8b8;
+      --tertiary: #8b8b8b;
+      --accent: #0c8ce9;
+      font: 13px/1.4 Inter, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--panel);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { width: 400px; padding: 0; background: var(--panel); }
+
+    .tabs-container {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    .tab-button {
+      flex: 1;
+      padding: 12px 16px;
+      border: 0;
+      background: transparent;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-button:hover { color: var(--text); }
+    .tab-button.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .plugin-content {
+      padding: 24px 20px 16px;
+    }
+
+    /* Header */
+    .header-section {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    #preview-note {
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--secondary);
+      margin-bottom: 0;
+    }
+    #automatic-font-note {
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--secondary);
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      background: rgba(12, 140, 233, 0.08);
+      border-radius: 6px;
+      border: 1px solid rgba(12, 140, 233, 0.2);
+    }
+    #automatic-font-note::before {
+      content: "💡 ";
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Settings Section */
+    .settings-section {
+      margin-bottom: 16px;
+    }
+    .settings-group {
+      margin-bottom: 24px;
+    }
+
+    .field-list {
+      display: grid;
+      gap: 16px;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: minmax(108px, 1fr) minmax(0, 1.9fr);
+      align-items: center;
+      gap: 12px;
+    }
+    .field-label {
+      font-size: 12px;
+      color: var(--secondary);
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      position: absolute;
+      top: 15px;
+      right: 14px;
+      width: 7px;
+      height: 7px;
+      border-right: 2px solid var(--text);
+      border-bottom: 2px solid var(--text);
+      content: "";
+      pointer-events: none;
+      transform: rotate(45deg);
+    }
+    select {
+      display: block;
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 12px;
+      appearance: none;
+      color: var(--text);
+      background: var(--control);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+      font-size: 13px;
+    }
+    select:hover {
+      border-color: color-mix(in srgb, var(--border), var(--text) 25%);
+    }
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .checkbox-row input {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .checkbox-row span {
+      font-size: 11px;
+      line-height: 18px;
+      color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Status Messages */
+    #message {
+      font-size: 11px;
+      line-height: 16px;
+      color: var(--secondary);
+      min-height: 16px;
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    /* Footer */
+    .plugin-footer {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--panel);
+    }
+    #translate {
+      display: inline-flex;
+      align-self: center;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      max-width: 100%;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 7px;
+      color: #fff;
+      background: var(--accent);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    #translate:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    #translate:disabled {
+      color: var(--secondary);
+      background: var(--figma-color-bg-disabled, #444);
+      cursor: default;
+    }
+  </style>
+</head>
+<body>
+  <div class="tabs-container">
+    <button class="tab-button active">Main</button>
+    <button class="tab-button">Help & About</button>
+  </div>
+
+  <div class="plugin-content">
+    <div class="header-section">
+        <div id="preview-note">Localize Figma designs across languages, switch layout direction, and handle RTL adaptations</div>
+      </div>
+    </div>
+    <div id="automatic-font-note">Unsupported fonts are replaced automatically using language-specific Noto families and configured weights</div>
+
+    <div class="settings-group">
+      <div class="field-list">
+        <div class="field-row">
+          <label class="field-label" for="language">Translate to</label>
+          <div class="select-wrap">
+            <select id="language">
+              <optgroup label="LTR · Latin">
+                <option value="English">English</option>
+                <option value="French">French</option>
+                <option value="German">German</option>
+                <option value="Spanish">Spanish</option>
+              </optgroup>
+              <optgroup label="RTL">
+                <option value="Arabic" selected>Arabic</option>
+                <option value="Hebrew">Hebrew</option>
+                <option value="Persian">Persian</option>
+                <option value="Urdu">Urdu</option>
+              </optgroup>
+              <optgroup label="LTR · Cyrillic">
+                <option value="Russian">Russian</option>
+                <option value="Ukrainian">Ukrainian</option>
+                <option value="Bulgarian">Bulgarian</option>
+              </optgroup>
+              <optgroup label="LTR · Indic">
+                <option value="Hindi">Hindi</option>
+                <option value="Bengali">Bengali</option>
+                <option value="Tamil">Tamil</option>
+                <option value="Telugu">Telugu</option>
+              </optgroup>
+              <optgroup label="LTR · CJK">
+                <option value="Chinese Simplified">Chinese Simplified</option>
+                <option value="Chinese Traditional">Chinese Traditional</option>
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+              </optgroup>
+              <optgroup label="LTR · Other">
+                <option value="Thai">Thai</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="direction">Layout direction</label>
+          <div class="select-wrap">
+            <select id="direction">
+              <option value="Auto" selected>Auto from language</option>
+              <option value="RTL">Right to left</option>
+              <option value="LTR">Left to right</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="include-hidden">
+      <span>Include hidden layers</span>
+    </label>
+  </div>
+
+  <div class="plugin-footer">
+    <div id="message">Select text layers or a container with text.</div>
+    <button id="translate" type="button" disabled>Create translated preview</button>
+  </div>
+</body>
+</html>
