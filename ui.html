@@ -314,9 +314,9 @@
       return output
     }
 
-    async function translateText(text, target) {
+    async function translateLine(line, target) {
       const translated = []
-      for (const part of chunks(text, 4000)) {
+      for (const part of chunks(line, 4000)) {
         const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=' +
           encodeURIComponent(target) + '&dt=t&q=' + encodeURIComponent(part)
         const response = await fetch(url)
@@ -327,6 +327,16 @@
         translated.push(value)
       }
       return translated.join('')
+    }
+
+    async function translateText(text, target) {
+      const lines = text.split('\n')
+      const translatedLines = []
+      for (const line of lines) {
+        if (!line.trim()) { translatedLines.push(line); continue }
+        translatedLines.push(await translateLine(line, target))
+      }
+      return translatedLines.join('\n')
     }
 
     button.addEventListener('click', () => {
