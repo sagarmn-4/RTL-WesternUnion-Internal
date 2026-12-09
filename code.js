@@ -55,9 +55,9 @@
     const rows = order.map((area) => {
       const entry = report.entries[area];
       const defaultNote = !report.mirrored && area !== "Instances" && area !== "Text alignment" ? "Already matched target direction" : "—";
-      return { area, changed: entry.changed, failed: entry.failed, note: entry.notes.join(" · ") || defaultNote };
+      return { area, changed: entry.changed, failed: entry.failed, note: entry.notes.join(" \xB7 ") || defaultNote };
     });
-    rows.push({ area: "Translation", changed: translated, failed: translationFailed, note: translationNotes.join(" · ") || "—" });
+    rows.push({ area: "Translation", changed: translated, failed: translationFailed, note: translationNotes.join(" \xB7 ") || "—" });
     return rows;
   }
   var activeReport = createReport();
@@ -694,26 +694,26 @@
           <label for="language">Translate to</label>
           <div class="select-wrap">
             <select id="language" value="Arabic" aria-label="Translate to">
-              <optgroup label="LTR · Latin">
-                <option value="English">A · English</option><option value="French">A · French</option>
-                <option value="German">A · German</option><option value="Spanish">A · Spanish</option>
+              <optgroup label="LTR \xB7 Latin">
+                <option value="English">A \xB7 English</option><option value="French">A \xB7 French</option>
+                <option value="German">A \xB7 German</option><option value="Spanish">A \xB7 Spanish</option>
               </optgroup>
               <optgroup label="RTL">
-                <option value="Arabic" selected>ع · Arabic</option><option value="Hebrew">א · Hebrew</option>
-                <option value="Persian">ف · Persian</option><option value="Urdu">ع · Urdu</option>
+                <option value="Arabic" selected>ع \xB7 Arabic</option><option value="Hebrew">א \xB7 Hebrew</option>
+                <option value="Persian">ف \xB7 Persian</option><option value="Urdu">ع \xB7 Urdu</option>
               </optgroup>
-              <optgroup label="LTR · Cyrillic">
-                <option value="Russian">А · Russian</option><option value="Ukrainian">А · Ukrainian</option><option value="Bulgarian">А · Bulgarian</option>
+              <optgroup label="LTR \xB7 Cyrillic">
+                <option value="Russian">А \xB7 Russian</option><option value="Ukrainian">А \xB7 Ukrainian</option><option value="Bulgarian">А \xB7 Bulgarian</option>
               </optgroup>
-              <optgroup label="LTR · Indic">
-                <option value="Hindi">अ · Hindi</option><option value="Bengali">অ · Bengali</option>
-                <option value="Tamil">த · Tamil</option><option value="Telugu">తె · Telugu</option>
+              <optgroup label="LTR \xB7 Indic">
+                <option value="Hindi">अ \xB7 Hindi</option><option value="Bengali">অ \xB7 Bengali</option>
+                <option value="Tamil">த \xB7 Tamil</option><option value="Telugu">తె \xB7 Telugu</option>
               </optgroup>
-              <optgroup label="LTR · CJK">
-                <option value="Chinese Simplified">文 · Chinese Simplified</option><option value="Chinese Traditional">文 · Chinese Traditional</option>
-                <option value="Japanese">あ · Japanese</option><option value="Korean">한 · Korean</option>
+              <optgroup label="LTR \xB7 CJK">
+                <option value="Chinese Simplified">文 \xB7 Chinese Simplified</option><option value="Chinese Traditional">文 \xB7 Chinese Traditional</option>
+                <option value="Japanese">あ \xB7 Japanese</option><option value="Korean">한 \xB7 Korean</option>
               </optgroup>
-              <optgroup label="LTR · Other"><option value="Thai">ก · Thai</option></optgroup>
+              <optgroup label="LTR \xB7 Other"><option value="Thai">ก \xB7 Thai</option></optgroup>
             </select>
           </div>
         </div>
@@ -738,7 +738,7 @@
         <div id="summary-title">Conversion issues &amp; exceptions</div>
         <div class="summary-scroll">
           <table>
-            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn't work</th></tr></thead>
+            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn’t work</th></tr></thead>
             <tbody id="summary-body"></tbody>
           </table>
         </div>
@@ -901,8 +901,13 @@
       return translated.join('')
     }
 
+    // U+2028 (LINE SEPARATOR) is what Figma uses for Shift+Enter soft line breaks.
+    // Built via fromCharCode to avoid placing a literal line-terminator in source.
+    const LINE_SEP = String.fromCharCode(0x2028)
+    const LINE_BREAK_RE = new RegExp('\\r\\n|\\r|\\n|' + LINE_SEP)
+
     async function translateText(text, target) {
-      const lines = text.split(/\\r\\n|\\r|\\n/)
+      const lines = text.split(LINE_BREAK_RE)
       const translatedLines = []
       for (const line of lines) {
         if (!line.trim()) { translatedLines.push(line); continue }

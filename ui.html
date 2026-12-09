@@ -340,8 +340,13 @@
       return translated.join('')
     }
 
+    // U+2028 (LINE SEPARATOR) is what Figma uses for Shift+Enter soft line breaks.
+    // Built via fromCharCode to avoid placing a literal line-terminator in source.
+    const LINE_SEP = String.fromCharCode(0x2028)
+    const LINE_BREAK_RE = new RegExp('\r\n|\r|\n|' + LINE_SEP)
+
     async function translateText(text, target) {
-      const lines = text.split(/\r\n|\r|\n/)
+      const lines = text.split(LINE_BREAK_RE)
       const translatedLines = []
       for (const line of lines) {
         if (!line.trim()) { translatedLines.push(line); continue }
