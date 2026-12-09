@@ -177,7 +177,7 @@
         <div id="summary-title">Conversion issues &amp; exceptions</div>
         <div class="summary-scroll">
           <table>
-            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn’t work</th></tr></thead>
+            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn't work</th></tr></thead>
             <tbody id="summary-body"></tbody>
           </table>
         </div>
@@ -341,7 +341,7 @@
     }
 
     async function translateText(text, target) {
-      const lines = text.split('\n')
+      const lines = text.split(/\r\n|\r|\n/)
       const translatedLines = []
       for (const line of lines) {
         if (!line.trim()) { translatedLines.push(line); continue }

@@ -479,7 +479,6 @@
     figma.ui.postMessage({ type: "translate-items", language, targetLanguageCode: LANGUAGE_PROFILES[language].code, direction, items });
   }
   async function replaceTextPreservingTypography(node, text, language) {
-    var _a;
     const currentFonts = node.characters.length > 0 ? node.getRangeAllFontNames(0, node.characters.length) : [];
     await Promise.all(currentFonts.map((font) => figma.loadFontAsync(font)));
     const originalLength = node.characters.length;
@@ -493,8 +492,13 @@
     }
     if (text.includes("\n")) {
       node.characters = text;
-      const replacementFont = (_a = plans.find((p) => p.replacement)) == null ? void 0 : _a.font;
-      if (replacementFont) node.setRangeFontName(0, node.characters.length, replacementFont);
+      for (let i = 0; i < plans.length; i++) {
+        const plan = plans[i];
+        if (!plan.replacement) continue;
+        const start = Math.round(plan.segment.start / originalLength * text.length);
+        const end = i === plans.length - 1 ? text.length : Math.round(plan.segment.end / originalLength * text.length);
+        if (start < end) node.setRangeFontName(start, Math.min(end, text.length), plan.font);
+      }
       return plans.some((p) => p.replacement);
     }
     for (let index = plans.length - 1; index >= 0; index -= 1) {
@@ -734,7 +738,7 @@
         <div id="summary-title">Conversion issues &amp; exceptions</div>
         <div class="summary-scroll">
           <table>
-            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn’t work</th></tr></thead>
+            <thead><tr><th>Area / text</th><th>Issues</th><th>What didn't work</th></tr></thead>
             <tbody id="summary-body"></tbody>
           </table>
         </div>
@@ -898,7 +902,7 @@
     }
 
     async function translateText(text, target) {
-      const lines = text.split('\\n')
+      const lines = text.split(/\\r\\n|\\r|\\n/)
       const translatedLines = []
       for (const line of lines) {
         if (!line.trim()) { translatedLines.push(line); continue }
