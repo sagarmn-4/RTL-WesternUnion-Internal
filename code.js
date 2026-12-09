@@ -750,7 +750,7 @@
         <!-- Header -->
         <div class="plugin-header">
           <h1>RTL-Western-Union-Internal</h1>
-          <div style="margin-top: 8px; font-size: 13px; color: var(--secondary);">Version 2.0</div>
+          <div style="margin-top: 8px; font-size: 13px; color: var(--secondary);">Version 2.1</div>
         </div>
 
         <!-- What is it -->
@@ -793,6 +793,17 @@
               <span class="feature-bullet">•</span>
               <span>Non-destructive preview copies</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Changelog -->
+        <div class="content-section">
+          <div class="section-header">
+            <h2 class="section-title">Changelog</h2>
+          </div>
+          <div class="section-body">
+            <p style="font-weight: 600; color: var(--text); margin-bottom: 4px;">v2.1 — Dec 2026</p>
+            <p>Fix: Manually entered line breaks in long text are now preserved in translated output.</p>
           </div>
         </div>
 
