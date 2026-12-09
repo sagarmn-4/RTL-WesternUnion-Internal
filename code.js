@@ -1,7 +1,7 @@
 (() => {
   // code.ts
   var TOOL_ID = "a14e05fc-3359-442e-9517-a207dd14633d";
-  var DISPLAY_NAME = "RTL - V2.0 — Create translated RTL/LTR preview";
+  var DISPLAY_NAME = "RTL - Western Union Internal — Create translated RTL/LTR preview";
   var PARAMS_KEY = TOOL_ID + ":params";
   var DEFAULTS = { language: "Arabic", direction: "Auto" };
   var LANGUAGE_PROFILES = {
@@ -673,7 +673,7 @@
     <div id="main-tab" class="tab-content active">
       <main class="plugin-content">
         <div class="header-section">
-          <h1 class="section-title">RTL &amp; Localization</h1>
+          <h1 class="section-title">RTL - Western Union Internal</h1>
           <div id="preview-note">Localize Figma designs across languages, switch layout direction, and handle RTL adaptations</div>
         </div>
         <div id="automatic-font-note">Unsupported fonts are replaced automatically using language-specific Noto families and configured weights.</div>
@@ -742,7 +742,7 @@
       <div class="about-section">
         <!-- Header -->
         <div class="plugin-header">
-          <h1>RTL & Localization</h1>
+          <h1>RTL - Western Union Internal</h1>
           <div style="margin-top: 8px; font-size: 13px; color: var(--secondary);">Version 2.0</div>
         </div>
 

@@ -16,7 +16,7 @@ type UiMessage =
   | { type: 'resize'; height: number }
 
 const TOOL_ID = 'a14e05fc-3359-442e-9517-a207dd14633d'
-const DISPLAY_NAME = 'RTL - V2.0 — Create translated RTL/LTR preview'
+const DISPLAY_NAME = 'RTL - Western Union Internal — Create translated RTL/LTR preview'
 const PARAMS_KEY = TOOL_ID + ':params'
 const DEFAULTS: Params = { language: 'Arabic', direction: 'Auto' }
 type Script = 'Latin' | 'Arabic' | 'Hebrew' | 'Cyrillic' | 'Devanagari' | 'Bengali' | 'Tamil' | 'Telugu' | 'Simplified Chinese' | 'Traditional Chinese' | 'Japanese' | 'Korean' | 'Thai'
