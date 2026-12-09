@@ -1,6 +1,6 @@
 {
-  "name": "RTL - V2.0",
-  "id": "1702964392482262792",
+  "name": "RTL-WesternUnion-Internal",
+  "id": "1705155952928598156",
   "api": "1.0.0",
   "main": "code.js",
   "documentAccess": "dynamic-page",
@@ -15,7 +15,7 @@
   },
   "relaunchButtons": [
     {
-      "command": "1702964392482262792",
+      "command": "1705155952928598156",
       "name": "Create translated RTL/LTR preview"
     }
   ],
