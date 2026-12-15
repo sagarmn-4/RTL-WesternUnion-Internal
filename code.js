@@ -532,7 +532,6 @@
         const fallbackApplied = result.preserved ? false : await replaceTextPreservingTypography(node, result.text, language);
         if (fallbackApplied) activeReport.entries.Typography.changed += 1;
         await Promise.all(node.getRangeAllFontNames(0, node.characters.length).map((font) => figma.loadFontAsync(font)));
-        setTextDirection(node, activeReport.mirrored);
         node.setRelaunchData({ [TOOL_ID]: DISPLAY_NAME });
         updated += 1;
       } catch (cause) {
@@ -615,7 +614,7 @@
     #message { min-height: 16px; margin: 0 0 8px; text-align: center; }
     #preview-note { margin-bottom: 0; }
     #automatic-font-note { margin-bottom: 24px; padding: 12px 14px; background: rgba(12, 140, 233, 0.08); border-radius: 6px; border: 1px solid rgba(12, 140, 233, 0.2); }
-    #automatic-font-note::before { content: "💡 "; font-weight: 600; color: var(--text); }
+    #automatic-font-note::before { content: "\u{1F4A1} "; font-weight: 600; color: var(--text); }
     .checkbox-row { display: flex; align-items: center; gap: 8px; color: var(--secondary); font-size: 11px; line-height: 18px; cursor: pointer; }
     .checkbox-row input { width: 16px; height: 16px; flex: 0 0 16px; margin: 0; accent-color: var(--accent); }
     #preview-note { margin: 0 0 4px; }
